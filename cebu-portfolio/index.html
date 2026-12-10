@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cebu Educational Tour · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+<!-- ============ INTRO: BOARDING PASS DVO → CEB ============ -->
+<section id="intro" aria-label="Intro animation">
+  <button id="skipBtn" class="skip">Skip intro</button>
+  <div class="sky" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  </div>
+
+  <div class="ticket" id="ticket">
+    <div class="ticket-main">
+      <div class="ticket-top">
+        <strong>Boarding pass</strong>
+        <span>Educational Tour</span>
+      </div>
+
+      <div class="ticket-route">
+        <div class="code"><b>DVO</b><small>Davao</small></div>
+        <svg id="routeSvg" viewBox="0 0 600 190" aria-hidden="true">
+          <path id="routeBase" d="M40 150 Q300 -50 560 120" fill="none" stroke="#c9d6e3" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+          <path id="routeDone" d="M40 150 Q300 -50 560 120" fill="none" stroke="#E4202C" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="40" cy="150" r="9" fill="#0B2545"/><circle cx="40" cy="150" r="3.5" fill="#fff"/>
+          <circle id="ripple" cx="560" cy="120" r="9" fill="none" stroke="#E4202C" stroke-width="3" opacity="0"/>
+          <circle cx="560" cy="120" r="9" fill="#0B2545"/><circle cx="560" cy="120" r="3.5" fill="#fff"/>
+          <g id="pin">
+            <ellipse cx="0" cy="2" rx="9" ry="3" fill="#000" opacity=".18"/>
+            <path d="M0 0 C-9 -14 -15 -21 -15 -30 a15 15 0 1 1 30 0 c0 9 -6 16 -15 30z" fill="#E4202C" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="0" cy="-30" r="5.5" fill="#fff"/>
+          </g>
+        </svg>
+        <div class="code right"><b>CEB</b><small>Cebu</small></div>
+      </div>
+
+      <dl class="ticket-fields">
+        <div><dt>Passenger</dt><dd data-bind="name">Angelu Rapal</dd></div>
+        <div><dt>Flight</dt><dd>Davao to Cebu</dd></div>
+        <div><dt>Trip</dt><dd>3 days, 6 companies</dd></div>
+        <div><dt>Status</dt><dd id="flightStatus">Boarding</dd></div>
+      </dl>
+    </div>
+    <div class="ticket-stub">
+      <div class="barcode" aria-hidden="true"></div>
+      <small>Cebu Educ Tour</small>
+    </div>
+  </div>
+
+  <button id="journeyBtn" class="journey" disabled>My Journey</button>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<div id="app" class="app" aria-hidden="true">
+  <div class="progress"><i id="progressBar"></i></div>
+  <header class="nav">
+    <a href="#top" class="brand"><span class="dot"></span>Cebu Educ Tour</a>
+    <nav>
+      <a href="#journey">Journey</a>
+      <a href="#album">Album</a>
+      <a href="#thoughts">Postcard</a>
+      <button id="replayBtn" class="ghost">Replay intro</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <span class="float f-circle" data-depth="30"></span>
+      <span class="float f-star" data-depth="-24"></span>
+      <span class="float f-ring" data-depth="18"></span>
+      <span class="float f-pin" data-depth="-34"></span>
+      <svg class="float f-squig" data-depth="22" viewBox="0 0 120 30" aria-hidden="true"><path d="M3 15 Q15 0 27 15 T51 15 T75 15 T99 15 T117 15" fill="none" stroke="#0B2545" stroke-width="5" stroke-linecap="round"/></svg>
+
+      <div class="hero-copy">
+        <p class="who"><span data-bind="name">Angelu Rapal</span> · <span data-bind="course">Course</span> · <span data-bind="school">HCDC</span></p>
+        <h1>Angelu's Cebu tour: 3 days, 6 companies, so many stories.</h1>
+        <p class="lead">Offices, snacks, new friends and a lot of "wow, so that's what IT looks like at work." Come along.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="hero-days" id="heroDays"></div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+    <section id="journey" class="section journey-sec">
+      <div class="section-head">
+        <h2>The journey</h2>
+        <p class="hand">pick a day, then say what you felt about each stop</p>
+      </div>
+      <div class="journey-wrap">
+        <div class="spine" aria-hidden="true"><i class="spine-pin" id="spinePin"></i></div>
+        <div>
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div id="panels"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="album" class="section">
+      <div class="section-head row">
+        <div>
+          <h2>Album</h2>
+          <p class="hand">the stuff outside the offices. tap a photo to open it</p>
+        </div>
+        <button class="chunky" id="shuffleBtn">Shuffle the pile</button>
+      </div>
+      <div class="album" id="albumGrid"></div>
+    </section>
+
+    <section id="thoughts" class="section final">
+      <div class="postcard">
+        <div class="pc-msg">
+          <h2>Postcard from Cebu</h2>
+          <p id="finalText"></p>
+          <p class="sign">Angelu</p>
+        </div>
+        <div class="pc-side">
+          <div class="stamp"><i></i></div>
+          <div class="addr">To: Future IT me<br>Davao City</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Made by <span data-bind="name">Angelu Rapal</span> · <span data-bind="school">HCDC</span> · Cebu Educational Tour <span data-bind="year">2026</span></footer>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox" class="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb-nav prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav next" id="lbNext" aria-label="Next">&#8250;</button>
+</div>
+<input type="file" id="picker" accept="image/*" hidden>
+
+<script src="script.js"></script>
+</body>
+</html>
