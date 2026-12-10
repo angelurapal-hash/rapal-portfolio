@@ -70,16 +70,16 @@ const TRIP = {
     }
   ],
 
-  album: [
-    { file: "1", caption: "Add a caption" },
-    { file: "2", caption: "Add a caption" },
-    { file: "3", caption: "Add a caption" },
-    { file: "4", caption: "Add a caption" },
-    { file: "5", caption: "Add a caption" },
-    { file: "6", caption: "Add a caption" },
-    { file: "7", caption: "Add a caption" },
-    { file: "8", caption: "Add a caption" }
-  ],
+ album: [
+  { file: "0.1", caption: "Album Photo 1" },
+  { file: "0.2", caption: "Album Photo 2" },
+  { file: "0.3", caption: "Album Photo 3" },
+  { file: "0.4", caption: "Album Photo 4" },
+  { file: "0.5", caption: "Album Photo 5" },
+  { file: "0.6", caption: "Album Photo 6" },
+  { file: "0.7", caption: "Album Photo 7" },
+  { file: "0", caption: "Album Photo 8" }
+],
 
   finalThoughts: "This tour showed me what working in IT really looks like and made me more excited to finish my studies. Thank you to every company that welcomed us, and to everyone who made the trip happen."
 };
