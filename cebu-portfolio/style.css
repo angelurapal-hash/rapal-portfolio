@@ -240,3 +240,36 @@ h1{font-size:clamp(2.3rem,5.2vw,4.2rem);font-weight:800;color:var(--navy);max-wi
 .ph-btn.reset{display:none;background:#fff;color:var(--navy);border-color:var(--navy)}
 .ph-fig.custom .ph-btn.reset{display:inline-block}
 .ph-fig.custom .ph-btn.reset:hover{background:var(--sun)}
+
+/* ============ CERTIFICATE SECTION ============ */
+
+.certificate-sec {
+  text-align: center;
+}
+
+.certificate-card {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(11, 37, 69, 0.10);
+}
+
+.certificate-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.certificate-img:hover {
+  transform: scale(1.02);
+}
+
+.certificate-card p {
+  margin-top: 15px;
+  font-weight: 700;
+}
